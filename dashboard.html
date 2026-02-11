@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+
+<script>
+    if (!localStorage.getItem("isLoggedIn")) {
+        window.location.href = "index.html";
+    }
+</script>
+
+<body>
+
+<h1>🔐 Secure Dashboard</h1>
+
+<input type="file" id="fileInput">
+<select id="cloudSelect">
+    <option value="">Choose Cloud</option>
+    <option value="aws">AWS</option>
+    <option value="azure">Azure</option>
+    <option value="gcp">GCP</option>
+</select>
+
+<button id="uploadBtn">Upload</button>
+
+<p id="status"></p>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+    document.getElementById("uploadBtn").onclick = () => {
+        const file = fileInput.files[0];
+        const cloud = cloudSelect.value;
+
+        if (!file || !cloud) {
+            status.textContent = "❌ Select file and cloud";
+            return;
+        }
+
+        status.textContent = `☁️ Uploading ${file.name} to ${cloud.toUpperCase()}...`;
+
+        setTimeout(() => {
+            status.textContent = `✅ Stored in ${cloud.toUpperCase()} cloud`;
+        }, 1500);
+    };
+
+    function logout() {
+        localStorage.removeItem("isLoggedIn");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
